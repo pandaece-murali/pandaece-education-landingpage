@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, BriefcaseBusiness, MoveUpRight } from "lucide-react";
+import { ArrowDownRight, MoveUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const educationSegments = [
@@ -12,39 +13,21 @@ const educationSegments = [
   { n: "05", title: "EdTech Brands", detail: "Online courses · Learning platforms", action: "Scale Course Sales", image: "https://images.openai.com/static-rsc-4/8CfXQCA7-9GcCTp-2ZkcFhVZoEK36IjxPclB2oqXu8ww2fraveQWPRJFxdR-qlZvf_PP5T8BhMgMWstFpYJpPGcDIEDMzIBjR17MhtgZMfM-m7MmIzeG5uuj3Ak8ysVRAH6iaVAm0w4MdBYMXqIjnC6VbG20TuO39ZxKkOeM7rvQwUzR1hwmdWOX5DJ3sJYP?purpose=inline", tint: "#9fd9c9" },
   { n: "06", title: "Skill Development", detail: "Professional training · Certification", action: "Boost Registrations", image: "https://images.openai.com/static-rsc-4/53gsmFGQA0km24y7VZS7rtRPwH6VzoJ69Nw-2m8pSIllevp1_Tn49MX74Hk93HHmKsvor__LMSf3Ic5pv_MGPemZoE-akmV5m7Pp5Ku3t-WQv2TD4v1HOmX7mffmyX1i6wagoKTA5SynajVoAG0ILA0wj9Z9rmblE-3TcXIscF0?purpose=inline", tint: "#c8b4e6" },
 ];
-
-const growthSteps = [
-  { n: "01", title: "Get discovered", detail: "Reach families and students actively exploring their next step.", tag: "AWARENESS", color: "#f4b7e7", shape: "growth-sun" },
-  { n: "02", title: "Capture interest", detail: "Turn the right clicks into clear, qualified student enquiries.", tag: "LEAD GENERATION", color: "#ff9c60", shape: "growth-orbit" },
-  { n: "03", title: "Build confidence", detail: "Guide every family with timely, relevant follow-ups.", tag: "AUTOMATION", color: "#9ee6d1", shape: "growth-grid" },
-  { n: "04", title: "Grow admissions", detail: "Make it easier for prospective students to take the next step.", tag: "ENROLMENT", color: "#c3b4f2", shape: "growth-bloom" },
+const whoWeHelpSegments = [
+  { ...educationSegments[0], title: "Pre-Schools & Play Schools", detail: "Early learning · Play-based education" },
+  { ...educationSegments[1], title: "K-12 Schools", detail: "Private · International · Day schools" },
+  { ...educationSegments[2], title: "Colleges & Universities", detail: "Undergraduate · Postgraduate programmes" },
+  { ...educationSegments[3], title: "Coaching & Test-Prep Centers", detail: "Competitive exams · Entrance preparation" },
+  { ...educationSegments[4], title: "EdTech & Online Programs", detail: "Online courses · Digital learning platforms" },
+  { ...educationSegments[5], title: "Skill & Certification Academies", detail: "Professional skills · Career credentials" },
+  { ...educationSegments[2], n: "07", title: "B-Schools & MBA Institutes", detail: "MBA · Management programmes", action: "Attract Applicants" },
+  { ...educationSegments[1], n: "08", title: "Franchise Education Brands", detail: "Multi-location · Franchise growth", action: "Grow Across Locations" },
 ];
 
-const careProfiles = [
-  { name: "Ira", age: 4, place: "Preschool", caption: "Ready for a bright first day", status: "New Student Enquiry", note: "Quality lead received", image: "https://framerusercontent.com/images/vEZDmXoGrYh25lkoIwZfDGjv3s.png?height=1350&width=1080", color: "#dfebf6" },
-  { name: "Aarav", age: 14, place: "K-12 school", caption: "Finding the right school fit", status: "Student Journey Started", note: "Next step · campus visit", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=85", color: "#c8d9e5" },
-  { name: "Diya", age: 19, place: "College", caption: "Planning her next chapter", status: "Admission Follow-up", note: "Next interaction scheduled", image: "https://webfiles.amrita.edu/2026/04/students-mysuru.jpg", color: "#e5edf8" },
-];
 
-const dayPalettes = [
-  { name: "Performance", accent: "#fa86c3", flame: "#ff5539", lagoon: "#20bfae", citrus: "#ffd33d" },
-  { name: "Admissions", accent: "#ff5539", flame: "#f38b21", lagoon: "#fa86c3", citrus: "#ffd33d" },
-  { name: "Lead generation", accent: "#20bfae", flame: "#fa86c3", lagoon: "#1586ba", citrus: "#ffd33d" },
-  { name: "Automation", accent: "#ffd33d", flame: "#ff5539", lagoon: "#20bfae", citrus: "#e1ec45" },
-];
 
 function PandaeceLogoMark() {
-  return <svg className="panda-mark" viewBox="0 0 100 100" role="img" aria-label="PANDAeCe panda logo">
-    <circle cx="50" cy="50" r="47" fill="#fff" stroke="#efa21e" strokeWidth="2.5" />
-    <path d="M27 31c-8-11-19-2-14 8 3 6 9 8 15 6m31-14c7-12 19-5 15 6-2 6-8 9-14 8" fill="#111" />
-    <ellipse cx="49" cy="51" rx="25" ry="23" fill="#111" />
-    <ellipse cx="49" cy="54" rx="17" ry="14" fill="#fff" />
-    <ellipse cx="39" cy="50" rx="4" ry="6" fill="#111" /><ellipse cx="59" cy="50" rx="4" ry="6" fill="#111" />
-    <path d="M46 58q3-5 7 0l-3 3zM44 64q6 5 11 0" fill="none" stroke="#111" strokeWidth="3" strokeLinecap="round" />
-    <path d="M24 76h45l-5 8H23z" fill="#2363d9" /><path d="M32 72h35l-3 4H30z" fill="#f4a51d" />
-    <circle cx="34" cy="87" r="3" fill="#f4a51d" /><circle cx="59" cy="87" r="3" fill="#f4a51d" />
-    <text x="50" y="79" textAnchor="middle" fontSize="11" fontWeight="900" fill="#e95a20">eCe</text>
-  </svg>;
+  return <Image className="panda-mark" src="/pandaece-circle-logo.png" alt="PANDAeCe circular logo" width={236} height={236} />;
 }
 
 function PandaeceWordmark() {
@@ -54,43 +37,128 @@ function PandaeceWordmark() {
 export default function Home() {
   const heroSectionRef = useRef<HTMLElement>(null);
   const reelRef = useRef<HTMLElement>(null);
-  const [activeProfile, setActiveProfile] = useState(1);
-  const [activePalette, setActivePalette] = useState(0);
+  const [solutionFocus, setSolutionFocus] = useState<"others" | "pandaece">("pandaece");
+  const bookSectionRef = useRef<HTMLElement>(null);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [bookPage, setBookPage] = useState(0);
-  const [isBookPaused, setIsBookPaused] = useState(false);
   const lastBookWheelRef = useRef(0);
+  const bookPageRef = useRef(0);
+  const bookTouchStartRef = useRef<{ x: number; y: number; canTurn: boolean } | null>(null);
   const bookPages = [
-    { tab: "About", label: "01 / OUR STORY", title: "Education deserves a growth partner.", copy: "PANDAeCe brings education brands and the right students together with clear strategy, thoughtful creative and measurable marketing.", rows: [["01", "Listen first", "Understand your goals and audience"], ["02", "Find your story", "Make your difference clear"], ["03", "Reach the right people", "Build trust across every channel"], ["04", "Keep improving", "Learn from real performance"]] },
-    { tab: "Services", label: "02 / WHAT WE DO", title: "Every step, working together.", copy: "One joined-up approach connects awareness, enquiry generation and timely follow-up, so interest can become an application and an admission.", rows: [["01", "Performance marketing", "Reach prospective students"], ["02", "Lead generation", "Capture quality enquiries"], ["03", "Marketing automation", "Follow up at the right time"], ["04", "Growth analytics", "See what moves admissions"]] },
-    { tab: "Who we help", label: "03 / WHO WE HELP", title: "Built for every learning journey.", copy: "From a child’s first classroom to a new career, we support education teams who want to grow with purpose.", rows: [["01", "Preschools", "Help families find the right beginning"], ["02", "Schools & colleges", "Grow applications and enrolments"], ["03", "Coaching", "Connect learners to the next step"], ["04", "EdTech", "Scale learning and course growth"]] },
+    { tab: "Little Millennium", label: "07 / SOCIAL PROOF · 01", title: "Institutions That Trust PANDAeCe", copy: "Little Millennium", category: "PRE-SCHOOLS · ACROSS INDIA", image: educationSegments[0].image, logo: "https://cdn.schoolsuniverse.com/media/uploads/2024-10-30%2011%3A57%3A41.2901022024-04-22.png" },
+    { tab: "Bachpan", label: "07 / SOCIAL PROOF · 02", title: "Institutions That Trust PANDAeCe", copy: "Bachpan", category: "PRE-SCHOOLS · ACROSS INDIA", image: educationSegments[1].image, logo: "https://as2.in/bachpan-copy-2/images/bachpanlogo.png" },
+    { tab: "Colleges", label: "07 / SOCIAL PROOF · 03", title: "Institutions That Trust PANDAeCe", copy: "Leading Colleges", category: "ACROSS INDIA", image: educationSegments[2].image, logo: "" },
+    { tab: "Universities", label: "07 / SOCIAL PROOF · 04", title: "Institutions That Trust PANDAeCe", copy: "Leading Universities", category: "ACROSS INDIA", image: educationSegments[5].image, logo: "" },
+    { tab: "Coaching Centers", label: "07 / SOCIAL PROOF · 05", title: "Institutions That Trust PANDAeCe", copy: "Coaching Centers", category: "ACROSS INDIA", image: educationSegments[3].image, logo: "" },
   ];
+  useEffect(() => { bookPageRef.current = bookPage; }, [bookPage]);
   useEffect(() => {
-    if (isBookPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setBookPage((page) => (page + 1) % bookPages.length), 5000);
-    return () => window.clearInterval(timer);
-  }, [isBookPaused, bookPages.length]);
+    if (solutionFocus !== "others") return;
+    const timer = window.setTimeout(() => setSolutionFocus("pandaece"), 5000);
+    return () => window.clearTimeout(timer);
+  }, [solutionFocus]);
+  useEffect(() => {
+    const section = bookSectionRef.current;
+    if (!section) return;
+    const handleBookWheel = (event: WheelEvent) => {
+      const book = section.querySelector<HTMLElement>(".binder-book");
+      if (!book) return;
+      const bounds = book.getBoundingClientRect();
+      const nav = document.querySelector<HTMLElement>(".nav-wrap");
+      const visibleTop = nav?.getBoundingClientRect().bottom ?? 0;
+      if (bounds.top < visibleTop || bounds.bottom > window.innerHeight) return;
+      const direction = Math.sign(event.deltaY);
+      const currentPage = bookPageRef.current;
+      const nextPage = currentPage + direction;
+      if (!direction) return;
+      if (nextPage < 0 || nextPage >= bookPages.length) {
+        if (Date.now() - lastBookWheelRef.current < 650) event.preventDefault();
+        return;
+      }
+      event.preventDefault();
+      if (Date.now() - lastBookWheelRef.current < 650) return;
+      lastBookWheelRef.current = Date.now();
+      bookPageRef.current = nextPage;
+      setBookPage(nextPage);
+    };
+    const isBookPinned = () => {
+      const book = section.querySelector<HTMLElement>(".binder-book");
+      if (!book) return false;
+      const bounds = book.getBoundingClientRect();
+      const nav = document.querySelector<HTMLElement>(".nav-wrap");
+      const visibleTop = nav?.getBoundingClientRect().bottom ?? 0;
+      return bounds.top >= visibleTop && bounds.bottom <= window.innerHeight;
+    };
+    const handleTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      const book = section.querySelector<HTMLElement>(".binder-book");
+      const insideBook = !!book && book.contains(document.elementFromPoint(touch.clientX, touch.clientY));
+      bookTouchStartRef.current = { x: touch.clientX, y: touch.clientY, canTurn: insideBook && isBookPinned() };
+    };
+    const handleTouchMove = (event: TouchEvent) => {
+      const start = bookTouchStartRef.current;
+      const touch = event.touches[0];
+      if (!start?.canTurn || !touch) return;
+      const deltaY = touch.clientY - start.y;
+      if (Math.abs(deltaY) < 10) return;
+      const nextPage = bookPageRef.current + (deltaY < 0 ? 1 : -1);
+      if (nextPage >= 0 && nextPage < bookPages.length) event.preventDefault();
+    };
+    const handleTouchEnd = (event: TouchEvent) => {
+      const start = bookTouchStartRef.current;
+      const touch = event.changedTouches[0];
+      bookTouchStartRef.current = null;
+      if (!start?.canTurn || !touch || !isBookPinned()) return;
+      const deltaY = touch.clientY - start.y;
+      const deltaX = touch.clientX - start.x;
+      if (Math.abs(deltaY) < 42 || Math.abs(deltaY) < Math.abs(deltaX) * 1.2) return;
+      const nextPage = bookPageRef.current + (deltaY < 0 ? 1 : -1);
+      if (nextPage < 0 || nextPage >= bookPages.length || Date.now() - lastBookWheelRef.current < 650) return;
+      lastBookWheelRef.current = Date.now();
+      bookPageRef.current = nextPage;
+      setBookPage(nextPage);
+    };
+    section.addEventListener("wheel", handleBookWheel, { passive: false });
+    section.addEventListener("touchstart", handleTouchStart, { passive: true });
+    section.addEventListener("touchmove", handleTouchMove, { passive: false });
+    section.addEventListener("touchend", handleTouchEnd, { passive: true });
+    return () => {
+      section.removeEventListener("wheel", handleBookWheel);
+      section.removeEventListener("touchstart", handleTouchStart);
+      section.removeEventListener("touchmove", handleTouchMove);
+      section.removeEventListener("touchend", handleTouchEnd);
+    };
+  }, [bookPages.length]);
   const { scrollYProgress } = useScroll({ target: reelRef, offset: ["start start", "end end"] });
   const { scrollYProgress: heroScrollProgress } = useScroll({ target: heroSectionRef, offset: ["start start", "end start"] });
+  const servicesSectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: servicesScrollProgress } = useScroll({ target: servicesSectionRef, offset: ["start start", "end end"] });
   const featureSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress: featureScrollProgress } = useScroll({ target: featureSectionRef, offset: ["start start", "end end"] });
-  const growthSectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: growthScrollProgress } = useScroll({ target: growthSectionRef, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-16%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-38%"]);
   const heroCopyY = useTransform(heroScrollProgress, [0, 1], [0, -48]);
   const heroArtY = useTransform(heroScrollProgress, [0, 1], [0, -82]);
   const heroArtRotate = useTransform(heroScrollProgress, [0, 1], [0, 7]);
+  const servicesCardsY = useTransform(servicesScrollProgress, [0, 1], ["0%", "-70%"]);
   const prefersReducedMotion = useReducedMotion();
   const planetY = useTransform(featureScrollProgress, [0, 1], [100, -70]);
   const flowerY = useTransform(featureScrollProgress, [0, 1], [-70, 60]);
   const ringY = useTransform(featureScrollProgress, [0, 1], [55, -95]);
   const featureRotate = useTransform(featureScrollProgress, [0, 1], [-12, 24]);
-  const growthY = useTransform(growthScrollProgress, [0, 1], ["0%", "-48%"]);
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const updateLayout = () => setIsSmallScreen(mediaQuery.matches);
+    updateLayout();
+    mediaQuery.addEventListener("change", updateLayout);
+    return () => mediaQuery.removeEventListener("change", updateLayout);
+  }, []);
 
   return (
     <main>
       <nav className="nav-wrap">
         <a href="#home" className="brand panda-brand nav-brand"><PandaeceLogoMark /><span><PandaeceWordmark /><small>EDUCATION GROWTH</small></span></a>
-        <div className="nav-links"><a href="#work">Who we help</a><a href="#animate">Our approach</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+        <div className="nav-links"><a href="#work">Who we help</a><a href="#services-stack-title">Our approach</a><a href="#about">About</a><a href="#contact">Contact</a></div>
         <a className="availability nav-cta" href="mailto:hello@pandaece.com">Let&apos;s talk <span>↗</span></a>
       </nav>
 
@@ -98,50 +166,197 @@ export default function Home() {
         <div className="portfolio-card">
           <div className="portfolio-topline"><a className="portfolio-logo panda-portfolio-logo" href="#home"><PandaeceLogoMark /><PandaeceWordmark /></a><span className="portfolio-status"><i /> EDUCATION GROWTH</span><span className="portfolio-file"><b>▰</b><span>PANDAeCe<small>EDUCATION MARKETING</small></span></span></div>
           <div className="portfolio-layout">
-            <motion.div className="portfolio-copy" style={prefersReducedMotion ? undefined : { y: heroCopyY }}><span className="portfolio-kicker"><i /> YOUR EDUCATION GROWTH PARTNER</span><h1>Hey,<br />Education<br />Brands.</h1><div className="portfolio-role">Grow Student Admissions.</div><span className="portfolio-subtitle">MARKETING THAT FILLS CLASSROOMS.</span><p>At PANDAeCe, we turn education brands into student acquisition engines through performance marketing, lead generation and marketing automation.</p><a className="portfolio-cta" href="#contact">Grow Your Institution <span>↗</span></a></motion.div>
+            <motion.div className="portfolio-copy admission-copy" style={prefersReducedMotion ? undefined : { y: heroCopyY }}><span className="portfolio-kicker"><i /> For Pre-Schools • Schools • Colleges • Universities • B-Schools • Coaching Centers</span><h1>Stop Buying Clicks.<br /><em>Start Closing</em><br />Admissions.</h1><p className="admission-description">PANDAeCe runs performance-engineered Google, Meta &amp; Programmatic campaigns that fill your admission pipeline with parents and students who are ready to enroll — not just “interested.”</p><div className="admission-offer"><span>🎁 <strong>1 MONTH FREE TRIAL</strong></span><b>+</b><span><strong>All-In-One Admissions CRM</strong> worth ₹25,000 — <strong>FREE</strong></span><small>No contract. No setup fee. No obligation. Continue only if the leads convert.</small></div><div className="admission-actions"><a className="portfolio-cta" href="#contact">Claim My Free Admission Audit <span>→</span></a><a className="admission-whatsapp" href="https://wa.me/?text=Hi%20PANDAeCe%2C%20I%E2%80%99d%20like%20to%20talk%20about%20admissions." target="_blank" rel="noreferrer">WhatsApp Us Now</a></div><p className="admission-trust">Trusted by brands like <strong>Little Millennium</strong>, <strong>Bachpan</strong>, and leading colleges &amp; universities across India.</p></motion.div>
             <motion.div className="portfolio-art" aria-label="Indian students and education team collaborating" role="img" style={prefersReducedMotion ? undefined : { y: heroArtY, rotate: heroArtRotate }}>
               <div className="portrait-frame"><div className="portrait-photo" /><span className="portrait-shape shape-sun">✦</span><span className="portrait-shape shape-flower">✿</span><span className="portrait-shape shape-star">✳</span><span className="portrait-scribble">〰</span><span className="portrait-flight-tag" aria-hidden="true"><small>STUDENT</small><b>GROWTH <i>↗</i></b></span></div>
               <div className="portrait-caption"><b>PANDAeCe EDUCATION</b><span>STUDENT GROWTH IN MOTION ↗</span></div>
             </motion.div>
           </div>
         </div>
+        <section className="audience-marquee" aria-label="Education sectors PANDAeCe works with">
+          <span className="visually-hidden">Little Millennium – Preschools. K-12 Schools. Colleges &amp; Universities. Coaching &amp; EdTech. Partner With Us.</span>
+          <div className="audience-marquee-window">
+            {[0, 1].map((copy) => <div className="audience-marquee-track" aria-hidden={copy === 1} key={copy}>
+              <span className="audience-item audience-lm-logo" aria-label="Little Millennium, the first big step"><span className="lm-flower" aria-hidden="true">✿</span><span className="lm-lockup"><span className="lm-little" aria-hidden="true"><i>L</i><i>I</i><i>T</i><i>T</i><i>L</i><i>E</i></span><strong>Millennium</strong><small>THE FIRST BIG STEP</small></span><span className="lm-sector">Preschools</span></span><i className="audience-separator">✳</i>
+              <span className="audience-item">K-12 <small>Schools</small></span><i className="audience-separator">✳</i>
+              <span className="audience-item">Colleges <small>&amp; Universities</small></span><i className="audience-separator">✳</i>
+              <span className="audience-item">Coaching <small>&amp; EdTech</small></span><i className="audience-separator">✳</i>
+              {copy === 0 ? <a className="audience-partner" href="#contact">Partner With Us <span>↗</span></a> : <span className="audience-partner">Partner With Us <span>↗</span></span>}
+              <i className="audience-separator">✳</i>
+            </div>)}
+          </div>
+        </section>
       </section>
 
-      <section className="audience-marquee" aria-label="Education sectors PANDAeCe works with">
-        <span className="visually-hidden">Little Millennium – Preschools. K-12 Schools. Colleges & Universities. Coaching & EdTech. Partner With Us.</span>
-        <div className="audience-marquee-window">
-          {[0, 1].map((copy) => <div className="audience-marquee-track" aria-hidden={copy === 1} key={copy}>
-            <span className="audience-item audience-lm-logo" aria-label="Little Millennium, the first big step"><span className="lm-flower" aria-hidden="true">✿</span><span className="lm-lockup"><span className="lm-little" aria-hidden="true"><i>L</i><i>I</i><i>T</i><i>T</i><i>L</i><i>E</i></span><strong>Millennium</strong><small>THE FIRST BIG STEP</small></span><span className="lm-sector">Preschools</span></span><i className="audience-separator">✳</i>
-            <span className="audience-item">K-12 <small>Schools</small></span><i className="audience-separator">✳</i>
-            <span className="audience-item">Colleges <small>&amp; Universities</small></span><i className="audience-separator">✳</i>
-            <span className="audience-item">Coaching <small>&amp; EdTech</small></span><i className="audience-separator">✳</i>
-            {copy === 0 ? <a className="audience-partner" href="#contact">Partner With Us <span>↗</span></a> : <span className="audience-partner">Partner With Us <span>↗</span></span>}
-            <i className="audience-separator">✳</i>
-          </div>)}
+      <section className="problem-section" aria-labelledby="problem-title">
+        <div className="problem-inner">
+          <div className="problem-heading"><span className="problem-eyebrow">WHY PANDAeCe · ADMISSIONS GROWTH CHECK</span><h2 id="problem-title">Every Day Without a Lead Engine Is a <em>Seat Lost Forever.</em></h2><p>Admission season doesn&apos;t wait. And right now:</p></div>
+          <ul className="problem-list">
+            <li><span>🙏</span><p>Your ad budget is burning on clicks that never call back</p></li>
+            <li><span>📉</span><p>Leads sit in Excel sheets while competitors call them first</p></li>
+            <li><span>🎯</span><p>Your counselor team has no idea which lead is hot, warm or dead</p></li>
+            <li><span>🤖</span><p>Agencies show you &quot;reach&quot; and &quot;impressions&quot; — never <strong>enrollments</strong></p></li>
+            <li><span>📊</span><p>Last year&apos;s inquiries are still unused data, not revenue</p></li>
+          </ul>
+          <div className="problem-close"><span>THE ADMISSIONS CLOCK</span><p><strong>A seat unfilled in July cannot be sold in August.</strong><br />The clock is the only thing that&apos;s free.</p></div>
         </div>
       </section>
 
-      <section className="animate-section" id="animate" aria-labelledby="animate-title">
-        <div className="animate-topline"><span>PANDAeCe EDUCATION</span><span>SCROLL TO GROW ↘</span></div>
-        <div className="animate-stage">
-          <div className="animate-pinwheel" aria-hidden="true"><i /><i /><i /><i /></div>
-          <motion.h2 id="animate-title" aria-label="Empower Education" initial="hidden" whileInView="visible" viewport={{ once: false, amount: 0.6 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.2 } } }}>
-            {["Empower", "Education."].map((word, wordIndex) => <motion.span className={`animate-word animate-word-${wordIndex}`} key={word} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.032, delayChildren: 0.05 } } }}>
-              {word.split("").map((letter, index) => <motion.span className="animate-letter" aria-hidden="true" key={`${word}-${index}`} variants={{ hidden: { y: "115%", opacity: 0, rotateX: -75 }, visible: { y: "0%", opacity: 1, rotateX: 0, transition: { duration: 0.72, ease: [0.22, 1, 0.36, 1] } } }}>{letter}</motion.span>)}
-            </motion.span>)}
-            <span className="visually-hidden">Empower Education</span>
-          </motion.h2>
-          <svg className="animate-squiggle" viewBox="0 0 160 230" fill="none" aria-hidden="true"><path d="M83 5C17 23 141 34 75 56C11 78 145 87 79 111C17 134 147 144 79 167C14 190 144 199 84 225" stroke="url(#squiggle-gradient)" strokeWidth="24" strokeLinecap="round"/><defs><linearGradient id="squiggle-gradient" x1="54" y1="3" x2="115" y2="218" gradientUnits="userSpaceOnUse"><stop stopColor="#9C67FF"/><stop offset=".55" stopColor="#E985F5"/><stop offset="1" stopColor="#FF8EAA"/></linearGradient></defs></svg>
+      <section className="solution-section" aria-labelledby="solution-title">
+        <div className="solution-inner">
+          <span className="solution-eyebrow">03 / THE SOLUTION · BUILT EXCLUSIVELY FOR EDUCATION</span>
+          <h2 id="solution-title">We Don&apos;t Run Ads.<br /><em>We Engineer Admissions.</em></h2>
+          <p className="solution-intro">PANDAeCe is a performance marketing and media buying strategy firm built <strong>exclusively around education.</strong> Every rupee is mapped to one metric: <strong>Cost Per Admission.</strong></p>
+          <div className="solution-switch" role="group" aria-label="Choose a comparison column to highlight">
+            <button type="button" className={solutionFocus === "others" ? "active" : ""} aria-pressed={solutionFocus === "others"} onClick={() => setSolutionFocus("others")}>What Others Give You</button>
+            <button type="button" className={solutionFocus === "pandaece" ? "active" : ""} aria-pressed={solutionFocus === "pandaece"} onClick={() => setSolutionFocus("pandaece")}>What <span className="solution-highlight-word">PANDAeCe</span> Delivers</button>
+          </div>
+          <div className="solution-showcase">
+            <div className="solution-visual" aria-hidden="true">
+              <div className="solution-orbit solution-orbit-one" /><div className="solution-orbit solution-orbit-two" />
+              <div className="solution-cpa-badge"><strong>CPA</strong><small>COST PER ADMISSION</small></div>
+              <motion.div className={`solution-outcome ${solutionFocus === "pandaece" ? "solution-outcome-win" : "solution-outcome-stuck"}`} key={solutionFocus} initial={{ opacity: 0, y: 22, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .45, ease: [0.22, 1, 0.36, 1] }}>
+                <span className="solution-outcome-emoji">{solutionFocus === "pandaece" ? "🚀" : "😵‍💫"}</span>
+                <span className="solution-outcome-meter"><i /></span>
+                <strong>{solutionFocus === "pandaece" ? "Growth Unlocked!" : "Still Stuck?"}</strong>
+                <small>{solutionFocus === "pandaece" ? "More Reach. Better Leads. Bigger Results." : "Wasted Budget. Missed Leads. Slow Growth."}</small>
+              </motion.div>
+            </div>
+            <div className="solution-points" aria-live="polite">
+              <h3>{solutionFocus === "pandaece" ? <>What <span className="solution-highlight-word">PANDAeCe</span> Delivers</> : "What Others Give You"}</h3>
+              {solutionFocus === "pandaece" ? <ul className="solution-points-deliver">
+                <li><span>🚀</span><p><strong>Admission-ready leads:</strong> Intent scoring that helps your team prioritize families ready to enroll.</p></li>
+                <li><span>🎨</span><p><strong>Parent-first creatives:</strong> Messaging shaped around parent psychology.</p></li>
+                <li><span>🧩</span><p><strong>Free admissions CRM:</strong> Every lead auto-routed into your CRM.</p></li>
+                <li><span>📈</span><p><strong>Daily optimization:</strong> Budget moves to the campaigns that are winning.</p></li>
+                <li><span>🔓</span><p><strong>30 days free:</strong> Try the system, then decide what works for you.</p></li>
+              </ul> : <ul className="solution-points-others">
+                <li><span>📣</span><p><strong>Impressions &amp; reach reports</strong> without admission outcomes.</p></li>
+                <li><span>🖼️</span><p><strong>Generic ad creatives</strong> that miss parent motivations.</p></li>
+                <li><span>📄</span><p><strong>Leads dumped in a sheet</strong> with no follow-up system.</p></li>
+                <li><span>🗓️</span><p><strong>Monthly “we&apos;ll optimize”</strong> with slow adjustments.</p></li>
+                <li><span>🔒</span><p><strong>Locked annual contracts</strong> before results are proven.</p></li>
+              </ul>}
+            </div>
+          </div>
         </div>
-        <div className="animate-bottomline"><p>Empowering institutions. <em>Growing futures.</em></p><a href="#contact">GROW WITH PANDAeCe <span>↗</span></a></div>
       </section>
 
-      <section className="animate-feature-section" ref={featureSectionRef} aria-labelledby="growth-capabilities-title">
+      <section className="services-stack" ref={servicesSectionRef} aria-labelledby="services-stack-title">
+        <div className="services-stack-inner">
+          <div className="services-stack-copy">
+            <span className="services-stack-eyebrow">04 / THE STUDENT GROWTH JOURNEY</span>
+            <h2 id="services-stack-title">Your Complete Admission Growth Stack</h2>
+            <p>One connected system to attract the right families, capture demand, and turn every enquiry into a measurable admission.</p>
+            <a href="#contact">Build your growth plan <span>↗</span></a>
+            <span className="services-stack-scroll">A FULL-FUNNEL PLAN, BUILT FOR EDUCATION ↓</span>
+          </div>
+          <div className="services-stack-cards"><motion.div className="services-stack-track" style={prefersReducedMotion || isSmallScreen ? undefined : { y: servicesCardsY }}>
+            <article className="service-stack-card service-meta"><div className="service-card-top"><span>01 / PANDAeCe</span><b aria-hidden="true">🎯</b></div><span className="service-card-label">SOCIAL · DISCOVERY</span><h3>Meta Ads <small>(Facebook + Instagram)</small></h3><p>Hyper-local parent targeting by pincode, income band, child age, and school-search behavior. Lead forms that pre-qualify before your counselor dials.</p><i className="service-card-shape" aria-hidden="true" /></article>
+            <article className="service-stack-card service-google"><div className="service-card-top"><span>02 / PANDAeCe</span><b aria-hidden="true">🔍</b></div><span className="service-card-label">SEARCH · HIGH INTENT</span><h3>Google Ads <small>(Search + YouTube + Display)</small></h3><p>Capture high-intent searches like “best pre-school near me”, “top MBA college in [city]”, and “NEET coaching admission 2026” at the exact moment of decision.</p><i className="service-card-shape" aria-hidden="true" /></article>
+            <article className="service-stack-card service-programmatic"><div className="service-card-top"><span>03 / PANDAeCe</span><b aria-hidden="true">📡</b></div><span className="service-card-label">RETARGETING · ALWAYS ON</span><h3>Programmatic Advertising</h3><p>Follow your prospect across news apps, OTT, and websites with retargeting that keeps your institute top-of-mind until the fee is paid.</p><i className="service-card-shape" aria-hidden="true" /></article>
+            <article className="service-stack-card service-crm"><div className="service-card-top"><span>04 / PANDAeCe</span><b aria-hidden="true">🧩</b></div><span className="service-card-label">AUTOMATION · ADMISSIONS CRM</span><h3>All-In-One Admissions CRM <small>(₹25,000 — Yours Free)</small></h3><p>Every enquiry gets captured, assigned, and followed up without slipping through the cracks.</p><ul><li>Auto lead capture</li><li>WhatsApp &amp; SMS automation</li><li>Counselor assignment &amp; reminders</li><li>Stage-wise funnel &amp; real-time ROI dashboard</li></ul><i className="service-card-shape" aria-hidden="true" /></article>
+            <article className="service-stack-card service-analytics"><div className="service-card-top"><span>05 / PANDAeCe</span><b aria-hidden="true">📊</b></div><span className="service-card-label">MEDIA BUYING · MEASUREMENT</span><h3>Media Buying Strategy &amp; Analytics</h3><p>Budget planning, channel mix, creative testing, and a weekly report that shows <strong>leads → walk-ins → admissions</strong>, not vanity metrics.</p><i className="service-card-shape" aria-hidden="true" /></article>
+          </motion.div></div>
+        </div>
+      </section>
+
+      <section className="offer-section" aria-labelledby="offer-title">
+        <div className="offer-inner">
+          <div className="offer-copy">
+            <span className="offer-eyebrow">05 / THE OFFER · RISK REVERSAL</span>
+            <h2 id="offer-title">30 Days.<br /><em>Zero Risk.</em><br />Full Firepower.</h2>
+            <p>We&apos;re so confident in our system, we&apos;ll prove it before you pay a retainer.</p>
+            <blockquote>You only pay us when you&apos;ve already seen what we can do.</blockquote>
+          </div>
+          <div className="offer-card">
+            <div className="offer-card-top"><span>YOUR FIRST MONTH</span><strong>₹0</strong></div>
+            <ul>
+              <li><span>✓</span><p><strong>Month 1 service fee:</strong> ₹0</p></li>
+              <li><span>✓</span><p><strong>All-In-One CRM worth ₹25,000:</strong> FREE</p></li>
+              <li><span>✓</span><p>Dedicated media buying strategist assigned</p></li>
+              <li><span>✓</span><p>Full campaign setup — Google + Meta</p></li>
+              <li><span>✓</span><p>Weekly performance reviews</p></li>
+              <li><span>✓</span><p>If you&apos;re not convinced, walk away. No obligation whatsoever.</p></li>
+            </ul>
+            <a className="offer-cta" href="#contact">Start My Free Month <span>→</span></a>
+            <small>No retainer during your trial. Continue only if you&apos;re convinced.</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="process-section" aria-labelledby="process-title">
+        <div className="process-inner">
+          <span className="process-eyebrow">OUR PROCESS</span>
+          <h2 id="process-title">How PANDAeCe Works. <em>Step by step.</em></h2>
+          <p className="process-intro">A clear path from your first audit to a confident decision, with your admissions growth in focus at every step.</p>
+          <div className="process-timeline">
+            <article className="process-step process-step-blue"><div className="process-marker">01</div><span className="process-level">DAY 1</span><h3>Free Admission Audit</h3><p>We analyze your current spend, competitors, local demand and leakage points.</p></article>
+            <article className="process-step process-step-purple"><div className="process-marker">02</div><span className="process-level">DAY 2–5</span><h3>Strategy &amp; Launch</h3><p>Campaign architecture, creatives, landing pages, CRM setup — live within a week.</p></article>
+            <article className="process-step process-step-pink"><div className="process-marker">03</div><span className="process-level">WEEK 1–2</span><h3>Leads Start Flowing</h3><p>Qualified inquiries land directly in your CRM with instant WhatsApp follow-up.</p></article>
+            <article className="process-step process-step-orange"><div className="process-marker">04</div><span className="process-level">WEEK 3–4</span><h3>Optimize &amp; Scale</h3><p>We cut what doesn&apos;t convert, double down on what does, and lower your cost per admission.</p></article>
+            <article className="process-step process-step-final"><div className="process-marker">★</div><span className="process-level">DAY 30 · YOUR CALL</span><h3>You Decide</h3><p>Impressed? Retain us. Not impressed? No obligation. Keep the learnings.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="intro section-pad book-section" id="about" aria-labelledby="social-proof-book-title" ref={bookSectionRef}>
+        <div className="section-kicker"><span>07 / SOCIAL PROOF</span><span>SCROLL TO TURN THE PAGES · THEN CONTINUE BELOW</span></div>
+        <div className="book-stage">
+          <div className="binder-book">
+            <div className="book-back-pages" aria-hidden="true"><i /><i /><i /></div>
+            <article className="book-left-page">
+              <div className="book-page-meta"><span>PANDAeCe · SOCIAL PROOF</span><span>07 — ONE INSTITUTION PER PAGE</span></div>
+              <div className="book-profile-copy"><span className="book-kicker">{bookPages[bookPage].category}</span><h2 id="social-proof-book-title">{bookPages[bookPage].copy}</h2><p>Institutions that trust PANDAeCe to help more students find their next step.</p></div>
+              <div className="book-brand-cover">
+                <img className="book-brand-photo" src={bookPages[bookPage].image} alt={`${bookPages[bookPage].copy} learning environment`} />
+                <div className="book-brand-identity">{bookPages[bookPage].logo ? <img src={bookPages[bookPage].logo} alt={`${bookPages[bookPage].copy} logo`} /> : <strong>{bookPages[bookPage].copy}</strong>}<span>{bookPages[bookPage].category}</span></div>
+              </div>
+              <div className="book-left-footer"><span>INSTITUTIONS THAT TRUST PANDAeCe</span><b>Education teams<br />across India.</b><span className="book-page-number">{String(bookPage + 1).padStart(2, "0")}</span></div>
+            </article>
+            <div className="book-rings" aria-hidden="true"><i /><i /><i /><i /></div>
+            <article className="book-right-page" key={bookPage}>
+              <div className="book-page-meta"><span>{bookPages[bookPage].label}</span><span>ABOUT PANDAeCe</span></div>
+              <span className="book-section-eyebrow">{bookPages[bookPage].label}</span>
+              <h3>{bookPages[bookPage].title}</h3>
+              <p className="book-page-copy">{bookPages[bookPage].copy} · {bookPages[bookPage].category}</p>
+              <img className="book-mobile-photo" src={bookPages[bookPage].image} alt={`${bookPages[bookPage].copy} learning environment`} />
+              <div className="book-social-proof">
+                <p className="book-testimonial-note"><strong>ADD AN APPROVED CLIENT TESTIMONIAL</strong><br />Use a verified quote and confirmed metrics only. Do not publish unconfirmed numbers.</p>
+                <blockquote className="book-testimonial">&quot;[Approved quote about student enquiry quality, admissions support, or counselor follow-up]&quot;<cite>— [Director name], [Institution]</cite></blockquote>
+              </div>
+              <div className="book-page-controls"><span>SCROLL OR SELECT A TAB TO TURN THE PAGE</span><div><button onClick={() => { const page = (bookPage + bookPages.length - 1) % bookPages.length; bookPageRef.current = page; setBookPage(page); }} aria-label="Turn to previous page">←</button><span>{String(bookPage + 1).padStart(2, "0")} / {String(bookPages.length).padStart(2, "0")}</span><button onClick={() => { const page = (bookPage + 1) % bookPages.length; bookPageRef.current = page; setBookPage(page); }} aria-label="Turn to next page">→</button></div></div>
+            </article>
+            <nav className="book-tabs" aria-label="About PANDAeCe pages">{bookPages.map((page, index) => <button key={page.tab} className={bookPage === index ? "active" : ""} onClick={() => { bookPageRef.current = index; setBookPage(index); }} aria-pressed={bookPage === index}>{page.tab}</button>)}</nav>
+          </div>
+          <p className="book-hint"><span>↕</span> SCROLL THROUGH EACH PAGE · KEEP SCROLLING TO CONTINUE AFTER THE LAST PAGE</p>
+        </div>
+      </section>
+
+      <section className="work-reel" id="work" ref={reelRef}>
+        <div className="work-sticky">
+          <div className="work-heading"><div><span className="eyebrow">08 / WHO THIS IS FOR</span><h2>Built for decision-makers<br /><em>at every level.</em></h2></div><span className="reel-hint"><ArrowDownRight size={18} /> KEEP SCROLLING<br />EXPLORE WHO WE HELP</span></div>
+          <div className="segment-rope" aria-hidden="true" />
+          <motion.div className="project-track" style={{ x }}>
+            {whoWeHelpSegments.map((segment) => <a className="segment-card" href="#contact" key={segment.n} style={{ "--segment-tint": segment.tint } as React.CSSProperties}>
+              <span className="segment-string"><i /></span><span className="segment-index">/{segment.n}</span>
+              <div className="segment-visual" style={{ backgroundColor: segment.tint, backgroundImage: `linear-gradient(180deg, #12121203 48%, #12121230 100%), url("${segment.image}")` }} role="img" aria-label={`${segment.title} education community`}><span className="segment-visual-title">{segment.title}</span></div>
+              <span className="segment-swatches"><i /><i /><i /><i /></span>
+              <div className="segment-info"><h3>{segment.title}</h3><span className="segment-detail">{segment.detail}</span><span className="segment-action">{segment.action} <MoveUpRight size={16} /></span></div>
+            </a>)}
+          </motion.div>
+          <div className="reel-progress"><span>01</span><div><motion.i style={{ scaleX: scrollYProgress, transformOrigin: "left" }} /></div><span>08</span></div>
+        </div>
+      </section>
+
+      <section className="animate-feature-section urgency-feature-section" ref={featureSectionRef} aria-labelledby="urgency-title">
         <div className="animate-feature-stage">
-          <div className="feature-copy">
-            <motion.span className="feature-tag feature-tag-pink" initial={{ y: 38, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: false, amount: 0.55 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>Education Growth</motion.span>
-            <motion.span className="feature-tag feature-tag-orange" initial={{ y: 38, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: false, amount: 0.55 }} transition={{ duration: 0.72, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>From first click to enrolment</motion.span>
-            <h2 id="growth-capabilities-title">We connect performance marketing, lead generation and automation to help education brands reach the right families, build trust and grow admissions.</h2>
+          <div className="feature-copy urgency-feature-copy">
+
+            <motion.span className="feature-tag feature-tag-orange" initial={{ y: 38, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: false, amount: 0.55 }} transition={{ duration: 0.72, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>Admission Season Rewards the Early, Not the Best.</motion.span>
+            <h2 id="urgency-title">Parents are searching <strong>right now</strong>. The institute that reaches them first — and follows up fastest — wins the seat.</h2>
+            <p className="feature-urgency-city">⏳ <strong>We onboard a limited number of institutes per city</strong> to avoid competing against our own clients. Once a seat in your city is taken, we won&apos;t take your competitor.</p>
+            <a className="feature-urgency-cta" href="#contact">Reserve My City Slot — Free Month <span>→</span></a>
           </div>
           <div className="feature-scene" aria-hidden="true">
             <motion.div className="feature-ring" style={{ y: ringY, rotate: featureRotate }} />
@@ -153,100 +368,42 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="dazura-section" aria-labelledby="dazura-title" style={{ "--dazura-pink": dayPalettes[activePalette].accent, "--dazura-flame": dayPalettes[activePalette].flame, "--dazura-teal": dayPalettes[activePalette].lagoon, "--dazura-yellow": dayPalettes[activePalette].citrus } as React.CSSProperties}>
-        <div className="dazura-page">
-          <div className="dazura-hero">
-            <div className="dazura-copy"><span className="dazura-version"><i /><i /><i /><i /> PANDAeCe · EDUCATION GROWTH</span><h2 id="dazura-title">Turn Student<br />Interest Into<br /><span className="admission-line"><span className="headline-highlight highlight-yellow">Real</span> <span className="headline-highlight highlight-flame">Admissions.</span></span></h2><p>PANDAeCe helps preschools, schools, colleges and EdTech brands attract quality student enquiries, increase admissions and scale through performance-driven digital marketing.</p><div className="dazura-ctas"><a className="dazura-primary" href="#contact">Grow Your Admissions <span>→</span></a><a className="dazura-secondary" href="#about">Explore Our Services</a></div><div className="dazura-rating"><span>↗</span><p>Performance-focused education marketing</p></div></div>
-            <div className="dazura-visual"><div className="color-dial" aria-label="Choose a campaign palette">{dayPalettes.map((palette, index) => <button key={palette.name} className={`dial-stop dial-stop-${index}`} aria-label={`Choose ${palette.name} palette`} aria-pressed={activePalette === index} onClick={() => setActivePalette(index)}><i /></button>)}<span className="dial-label label-pink">PERFORMANCE</span><span className="dial-label label-flame">ADMISSIONS</span><span className="dial-label label-lagoon">LEAD GEN</span><span className="dial-label label-citrus">AUTOMATION</span></div>
-              <div className="phone-device"><div className="phone-side-button" /><div className="phone-screen"><div className="phone-status"><span>9:41</span><span>● ▰</span></div><div className="phone-island" /><div className="phone-greeting"><span className="phone-theme-chip"><i /> {dayPalettes[activePalette].name}</span><small>TODAY · ADMISSIONS</small><b>New student enquiries</b><span className="phone-day-count">24 new leads</span><div className="phone-progress"><i /></div></div><div className="phone-tasks">{[["08:30","New student enquiry","B.Tech · Jaipur","yellow"],["10:00","Follow-up scheduled","Parent call · 10 min","flame"],["12:15","Campus visit booked","MBA · Mumbai","teal"],["15:00","Application started","School · Grade 8","pink"],["16:15","Fee reminder sent","2 applications","flame"]].map(([time,title,caption,tone]) => <div className={`phone-task task-${tone}`} key={title}><span>{time}</span><div><b>{title}</b><small>{caption}</small></div></div>)}</div><div className="phone-focus"><span>Admissions dashboard</span><b>LIVE</b></div></div></div>
-              <p className="dial-instruction">TURN QUALITY ENQUIRIES INTO ADMISSIONS</p>
-            </div>
-          </div>
-          <div className="dazura-proof education-proof"><span>GROWING EDUCATION BUSINESSES ACROSS</span><div className="education-markets"><b>Preschools</b><b>Schools</b><b>Colleges</b><b>EdTech</b></div></div>
-        </div>
-      </section>
-
-
-      <section className="care-section" aria-labelledby="care-title">
-        <div className="care-window">
-          <div className="care-copy"><span className="care-kicker"><i /> GROWTH THAT INSPIRES</span><h2 id="care-title">Every Student&apos;s<br />Journey Starts Here.</h2><p className="care-description">Helping educational institutions reach more students, generate quality enquiries and turn aspirations into admissions.</p><div className="care-actions"><a href="#contact">Grow Your Admissions <span>↗</span></a><a href="#about">Our Services</a></div></div>
-          <div className="care-orbit orbit-large" /><div className="care-orbit orbit-small" />
-          {(() => {
-            const center = careProfiles[activeProfile];
-            const left = careProfiles[(activeProfile + careProfiles.length - 1) % careProfiles.length];
-            const right = careProfiles[(activeProfile + 1) % careProfiles.length];
-            return <div className="care-people">
-              <div className="care-side care-left"><div className="care-toast"><span>✓</span><div><b>{left.status}</b><small>{left.note}</small></div></div><div key={left.name} className="care-portrait small-portrait" style={{ backgroundImage: `url("${left.image}")`, backgroundColor: left.color }} role="img" aria-label={`${left.name}, ${left.age}, ${left.place}`} /><strong>{left.name}, {left.age} · {left.place}</strong><small>{left.caption}</small></div>
-              <button className="care-arrow arrow-left" onClick={() => setActiveProfile((activeProfile + careProfiles.length - 1) % careProfiles.length)} aria-label="Previous student">←</button>
-              <div className="care-center"><div key={center.name} className="care-portrait main-portrait" style={{ backgroundImage: `url("${center.image}")`, backgroundColor: center.color }} role="img" aria-label={`${center.name}, ${center.age}, ${center.place}`} /><div className="sound-rings"><i /><i /><i /></div><div className="care-toast center-toast"><span>✓</span><div><b>{center.status}</b><small>{center.note}</small></div></div></div>
-              <button className="care-arrow arrow-right" onClick={() => setActiveProfile((activeProfile + 1) % careProfiles.length)} aria-label="Next student">→</button>
-              <div className="care-side care-right"><div className="care-toast"><span>✓</span><div><b>{right.status}</b><small>{right.note}</small></div></div><div key={right.name} className="care-portrait small-portrait" style={{ backgroundImage: `url("${right.image}")`, backgroundColor: right.color }} role="img" aria-label={`${right.name}, ${right.age}, ${right.place}`} /><strong>{right.name}, {right.age} · {right.place}</strong><small>{right.caption}</small></div>
-            </div>;
-          })()}
-          <span className="care-footnote">CLEMENTINE · CARE, MADE CLEAR</span>
-        </div>
-      </section>
-
-      <section className="intro section-pad book-section" id="about" aria-labelledby="about-book-title">
-        <div className="section-kicker"><span>01 / ABOUT PANDAeCe</span><span>PAGES FLIP AUTOMATICALLY · HOVER TO PAUSE</span></div>
-        <div className="book-stage">
-          <div className="binder-book" onMouseEnter={() => setIsBookPaused(true)} onMouseLeave={() => setIsBookPaused(false)} onFocusCapture={() => setIsBookPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsBookPaused(false); }} onWheel={(event) => { const direction = Math.sign(event.deltaY); const nextPage = bookPage + direction; if (!direction || nextPage < 0 || nextPage >= bookPages.length || Date.now() - lastBookWheelRef.current < 650) return; event.preventDefault(); lastBookWheelRef.current = Date.now(); setBookPage(nextPage); }}>
-            <div className="book-back-pages" aria-hidden="true"><i /><i /><i /></div>
-            <article className="book-left-page">
-              <div className="book-page-meta"><span>PANDAeCe EDUCATION</span><span>2026 — GROWING TOGETHER</span></div>
-              <div className="book-profile-copy"><span className="book-kicker">YOUR EDUCATION GROWTH PARTNER</span><h2 id="about-book-title">PANDAeCe</h2><p>We help ambitious education brands grow with the students who are right for them.</p></div>
-              <div className="book-photo" role="img" aria-label="Indian students learning together" style={{ backgroundImage: `url("${careProfiles[1].image}")` }}><span>EDUCATION · CONNECTION · GROWTH</span></div>
-              <div className="book-left-footer"><span>OUR PURPOSE</span><b>More opportunities.<br />More student success.</b><span className="book-page-number">01</span></div>
-            </article>
-            <div className="book-rings" aria-hidden="true"><i /><i /><i /><i /></div>
-            <article className="book-right-page" key={bookPage}>
-              <div className="book-page-meta"><span>{bookPages[bookPage].label}</span><span>ABOUT PANDAeCe</span></div>
-              <span className="book-section-eyebrow">{bookPages[bookPage].tab.toUpperCase()} · EDUCATION GROWTH</span>
-              <h3>{bookPages[bookPage].title}</h3>
-              <p className="book-page-copy">{bookPages[bookPage].copy}</p>
-              <div className="book-contents-list">{bookPages[bookPage].rows.map(([number, title, detail]) => <div className="book-content-row" key={number}><span>{number}</span><b>{title}</b><small>{detail}</small><i>↗</i></div>)}</div>
-              <div className="book-page-controls"><span>SELECT A TAB OR TURN THE PAGE</span><div><button onClick={() => setBookPage((bookPage + bookPages.length - 1) % bookPages.length)} aria-label="Turn to previous page">←</button><span>{String(bookPage + 1).padStart(2, "0")} / {String(bookPages.length).padStart(2, "0")}</span><button onClick={() => setBookPage((bookPage + 1) % bookPages.length)} aria-label="Turn to next page">→</button></div></div>
-            </article>
-            <nav className="book-tabs" aria-label="About PANDAeCe pages">{bookPages.map((page, index) => <button key={page.tab} className={bookPage === index ? "active" : ""} onClick={() => setBookPage(index)} aria-pressed={bookPage === index}>{page.tab}</button>)}</nav>
-          </div>
-          <p className="book-hint"><span>↕</span> USE THE TABS OR ARROWS TO TURN THE PAGES</p>
-        </div>
-      </section>
-
-      <section className="work-reel" id="work" ref={reelRef}>
-        <div className="work-sticky">
-          <div className="work-heading"><div><span className="eyebrow">02 / EDUCATION WE HELP GROW</span><h2>Growing the future<br /><em>of education.</em></h2></div><span className="reel-hint"><ArrowDownRight size={18} /> KEEP SCROLLING<br />EXPLORE OUR EDUCATION SEGMENTS</span></div>
-          <div className="segment-rope" aria-hidden="true" />
-          <motion.div className="project-track" style={{ x }}>
-            {educationSegments.map((segment) => <a className="segment-card" href="#contact" key={segment.n} style={{ "--segment-tint": segment.tint } as React.CSSProperties}>
-              <span className="segment-string"><i /></span><span className="segment-index">/{segment.n}</span>
-              <div className="segment-visual" style={{ backgroundColor: segment.tint, backgroundImage: `linear-gradient(180deg, #12121203 48%, #12121230 100%), url("${segment.image}")` }} role="img" aria-label={`${segment.title} education community`}><span className="segment-visual-title">{segment.title}</span></div>
-              <span className="segment-swatches"><i /><i /><i /><i /></span>
-              <div className="segment-info"><h3>{segment.title}</h3><span className="segment-detail">{segment.detail}</span><span className="segment-action">{segment.action} <MoveUpRight size={16} /></span></div>
-            </a>)}
-          </motion.div>
-          <div className="reel-progress"><span>01</span><div><motion.i style={{ scaleX: scrollYProgress, transformOrigin: "left" }} /></div><span>06</span></div>
-        </div>
-      </section>
-
-      <section className="growth-story" ref={growthSectionRef} aria-labelledby="growth-story-title">
-        <div className="growth-story-stage">
-          <div className="growth-story-copy"><span className="growth-story-label">03 / THE STUDENT GROWTH JOURNEY</span><h2 id="growth-story-title">From first click<br />to <em>first day.</em></h2><p>Turn student interest into measurable growth with marketing that supports every step from discovery to enrolment.</p><a href="#contact">Build your growth plan <span>↗</span></a><span className="growth-scroll-note">KEEP SCROLLING TO FOLLOW THE JOURNEY ↓</span></div>
-          <div className="growth-story-viewport"><div className="growth-story-glow" /><motion.div className="growth-step-track" style={{ y: growthY }}>{growthSteps.map((step) => <article className={`growth-step ${step.shape}`} key={step.n} style={{ "--step-color": step.color } as React.CSSProperties}><div className="growth-step-top"><span>{step.n} / PANDAeCe</span><span className="growth-step-mark" aria-hidden="true"><i /><i /><i /><i /></span></div><span className="growth-step-tag">{step.tag}</span><h3>{step.title}</h3><p>{step.detail}</p><div className="growth-step-art" aria-hidden="true"><i /><i /><i /><i /></div></article>)}</motion.div></div>
-        </div>
-      </section>
-
       <section className="approach section-pad final-cta" aria-labelledby="final-cta-title">
         <div className="final-cta-panel" style={{ "--cta-image": `url("${educationSegments[1].image}")` } as React.CSSProperties} onPointerMove={(event) => { const bounds = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`); event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`); event.currentTarget.dataset.pointerActive = "true"; }} onPointerLeave={(event) => { event.currentTarget.dataset.pointerActive = "false"; }}>
           <span className="cta-cursor-follow" aria-hidden="true">LET&apos;S GROW <i>↗</i></span>
-          <div className="final-cta-headline-wrap"><h2 id="final-cta-title">Get noticed by<br />the <span className="cta-word-success">right students.</span></h2></div>
+          <div className="final-cta-headline-wrap"><h2 id="final-cta-title">Your Next Batch Is Already Searching.<br /><span className="cta-word-success">Be the Institute They Find.</span></h2></div>
           <div className="cta-result cta-result-1"><i>↗</i><span><b>New Student Enquiry</b><small>Quality lead received</small></span></div><div className="cta-result cta-result-2"><i>✓</i><span><b>Admission Lead Generated</b><small>Qualified student lead</small></span></div><div className="cta-result cta-result-3"><i>↗</i><span><b>Campaign Optimized</b><small>Performance improving</small></span></div><div className="cta-result cta-result-4"><i>✓</i><span><b>Lead Follow-up Active</b><small>Next interaction scheduled</small></span></div><div className="cta-result cta-result-5"><i>✦</i><span><b>Quality Leads Received</b><small>Ready for admissions</small></span></div>
-          <p className="final-cta-copy">PANDAeCe is a performance marketing agency helping preschools, schools, colleges and EdTech brands generate quality enquiries, increase admissions and achieve measurable growth.</p>
-          <div className="final-cta-actions"><a className="final-cta-primary" href="#contact">Book a Growth Call <span>↗</span></a><a className="final-cta-secondary" href="#work">Explore Our Services <span>↗</span></a></div>
+          <p className="final-cta-copy"><strong>Get your free Admission Growth Audit + 1 month of performance marketing + a ₹25,000 CRM — at zero cost.</strong></p>
+          <div className="final-cta-actions"><a className="final-cta-primary" href="#contact">Yes — Start My Free Month <span>→</span></a></div>
         </div>
       </section>
 
-      <footer className="footer" id="contact"><div className="footer-top"><span>READY WHEN YOU ARE</span></div><div className="footer-main"><div className="footer-planet" aria-hidden="true" /><span className="footer-ready-pill"><i /> EDUCATION GROWTH, BUILT TO PERFORM</span><h2 className="footer-title">Ready to grow<br />your institution?</h2><p className="footer-description">Get a clear plan to reach more students, generate quality enquiries and grow admissions.</p><a className="footer-primary" href="mailto:hello@pandaece.com?subject=Growth%20Strategy%20Call">Book a Growth Strategy Call <span>→</span></a></div><div className="footer-bottom"><a className="brand panda-brand" href="#home"><PandaeceLogoMark /><PandaeceWordmark /></a><span>STRATEGY, STORYTELLING & STUDENT GROWTH</span><div className="socials"><a href="https://linkedin.com" aria-label="Professional profile"><BriefcaseBusiness size={17} /></a><a href="mailto:hello@pandaece.com" aria-label="Email"><ArrowUpRight size={18} /></a></div></div></footer>
+      <section className="admission-form-section" id="contact" aria-labelledby="admission-form-title">
+        <div className="admission-form-inner">
+          <span className="admission-form-eyebrow">YOUR FREE ADMISSION GROWTH AUDIT</span>
+          <h2 id="admission-form-title">Start your free month.</h2>
+          <p>Share a few details and our team will get in touch.</p>
+          <form className="final-cta-form" action="mailto:hello@pandaece.com?subject=Free%20Admission%20Growth%20Audit" method="post" encType="text/plain">
+            <label>Institute Name<input name="Institute Name" autoComplete="organization" required /></label>
+            <label>Your Name<input name="Your Name" autoComplete="name" required /></label>
+            <label>Designation<input name="Designation" autoComplete="organization-title" required /></label>
+            <label>Phone / WhatsApp<input name="Phone / WhatsApp" type="tel" autoComplete="tel" required /></label>
+            <label>City<input name="City" autoComplete="address-level2" required /></label>
+            <label>Institute Type<select name="Institute Type" defaultValue="" required><option value="" disabled>Select institute type</option><option>Pre-School</option><option>School</option><option>College</option><option>University</option><option>B-School</option><option>Coaching Center</option><option>Other</option></select></label>
+            <label className="form-budget">Monthly Ad Budget <span>(optional)</span><input name="Monthly Ad Budget" inputMode="numeric" /></label>
+            <div className="final-cta-submit"><button className="final-cta-primary" type="submit">Yes — Start My Free Month <span>→</span></button><small>No contract. No obligation. Cancel anytime.</small></div>
+          </form>
+          <div className="final-cta-contact"><span>📞 Call/WhatsApp: <strong>[Your Number]</strong></span><a href="https://www.pandaece.com/">🌐 www.pandaece.com</a><a href="mailto:hello@pandaece.com">✉️ hello@pandaece.com</a></div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <a href="#home" className="brand panda-brand site-footer-brand"><PandaeceLogoMark /><span><PandaeceWordmark /></span></a>
+        <span className="site-footer-item">📞 [Your Number]</span>
+        <span className="site-footer-item">📍 India</span>
+        <span className="site-footer-item">© 2026 PANDAeCe. All rights reserved.</span>
+      </footer>
+
     </main>
   );
 }
