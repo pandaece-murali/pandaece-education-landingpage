@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, Menu, MoveUpRight, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { submitToGHL } from "./actions";
 
 const educationSegments = [
   { n: "01", title: "Preschools", detail: "Little Millennium · Early learning centres", action: "Grow Parent Enquiries", image: "https://images.openai.com/static-rsc-4/q9XHLUQoIu_6IZVC7lZk6iG6XO55ANG9CXqvI8_Ertu5ocKF70s1SfXxH2pZ3qIgq_SNa78F0X0sLXcIiYbyqwiSVuTNs0CxRiJmm-kzrtra_vHfNs9EihsDlB5F3jZoTrgQz7TmleCN_EKAE0U9C17qCirbWZAOserVtRZjtLk?purpose=inline", tint: "#f2bad8" },
@@ -222,6 +224,7 @@ function ProcessStopMarker({ index, label, reducedMotion }: { index: number; lab
 }
 
 export default function Home() {
+  const router = useRouter();
   const heroSectionRef = useRef<HTMLElement>(null);
   const reelRef = useRef<HTMLElement>(null);
   const projectTrackViewportRef = useRef<HTMLDivElement>(null);
@@ -238,6 +241,8 @@ export default function Home() {
   const processTimelineRef = useRef<HTMLDivElement>(null);
   const processPathRef = useRef<SVGPathElement>(null);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [leadSubmitStatus, setLeadSubmitStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [leadSubmitMessage, setLeadSubmitMessage] = useState("");
   const [bookPage, setBookPage] = useState(0);
   const [processRoute, setProcessRoute] = useState<ProcessRoute>({
     path: "",
@@ -641,6 +646,23 @@ export default function Home() {
       ? { ...current, length, stopLengths }
       : current);
   }, [processRoute.path, processRoute.points]);
+  const handleLeadSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    setLeadSubmitStatus("submitting");
+    setLeadSubmitMessage("");
+    try {
+      const result = await submitToGHL(new FormData(form));
+      if (!result.success) throw new Error(result.error || "We could not send your details. Please try again.");
+      form.reset();
+      trackConversion("Lead_Form_Submit", "Admission Form");
+      router.push("/thank-you");
+    } catch (error) {
+      setLeadSubmitStatus("error");
+      setLeadSubmitMessage(error instanceof Error ? error.message : "We could not send your details. Please try again.");
+    }
+  };
   return (
     <main>
       <nav className={`nav-wrap${mobileNavOpen ? " nav-open" : ""}`}>
@@ -932,15 +954,16 @@ export default function Home() {
           </div>
           <div className="admission-form-card" id="contact-form">
             <div className="admission-form-card-heading"><span>ADMISSIONS GROWTH · 01</span><h3>Tell us about your institute</h3><p>Share a few details and our team will get in touch.</p></div>
-            <form className="final-cta-form" action="mailto:hello@pandaece.com?subject=Free%20Admission%20Growth%20Audit" method="post" encType="text/plain" onSubmit={() => trackConversion("Lead_Form_Submit", "Admission Form")}>
-              <label className="floating-field"><span>Institute Name</span><input name="Institute Name" autoComplete="organization" placeholder=" " required /></label>
-              <label className="floating-field"><span>Your Name</span><input name="Your Name" autoComplete="name" placeholder=" " required /></label>
-              <label className="floating-field"><span>Designation</span><input name="Designation" autoComplete="organization-title" placeholder=" " required /></label>
-              <label className="floating-field"><span>Phone / WhatsApp</span><input name="Phone / WhatsApp" type="tel" autoComplete="tel" placeholder=" " required /></label>
-              <label className="floating-field"><span>City</span><input name="City" autoComplete="address-level2" placeholder=" " required /></label>
-              <label className="floating-field"><span>Institute Type</span><select name="Institute Type" defaultValue="" required><option value="" disabled>Select institute type</option><option>Pre-School</option><option>School</option><option>College</option><option>University</option><option>B-School</option><option>Coaching Center</option><option>Other</option></select></label>
-              <label className="form-budget floating-field"><span>Monthly Ad Budget <small>(optional)</small></span><input name="Monthly Ad Budget" inputMode="numeric" placeholder=" " /></label>
-              <div className="final-cta-submit"><button className="final-cta-primary" type="submit">Yes — Start My Free Month <span>→</span></button><small>No contract. No obligation. Cancel anytime.</small></div>
+            <form className="final-cta-form" onSubmit={handleLeadSubmit}>
+                  <label className="floating-field"><span>Institute Name</span><input name="Institute Name" autoComplete="organization" placeholder=" " required /></label>
+                  <label className="floating-field"><span>Your Name</span><input name="Your Name" autoComplete="name" placeholder=" " required /></label>
+                  <label className="floating-field"><span>Email</span><input name="Email" type="email" autoComplete="email" maxLength={254} placeholder=" " required /></label>
+                  <label className="floating-field"><span>Designation</span><input name="Designation" autoComplete="organization-title" placeholder=" " required /></label>
+                  <label className="floating-field"><span>Phone / WhatsApp</span><input name="Phone / WhatsApp" type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[0-9]{10}" minLength={10} maxLength={10} placeholder="Enter 10-digit mobile number" title="Enter a 10-digit mobile number" required /></label>
+                  <label className="floating-field"><span>City</span><input name="City" autoComplete="address-level2" placeholder=" " required /></label>
+                  <label className="institute-type-field floating-field"><span>Institute Type</span><select name="Institute Type" defaultValue="" required><option value="" disabled>Select institute type</option><option>Pre-School</option><option>School</option><option>College</option><option>University</option><option>B-School</option><option>Coaching Center</option><option>Other</option></select></label>
+                  <label className="form-budget floating-field"><span>Monthly Ad Budget <small>(optional)</small></span><input name="Monthly Ad Budget" inputMode="numeric" placeholder=" " /></label>
+                  <div className="final-cta-submit"><button className="final-cta-primary" type="submit" disabled={leadSubmitStatus === "submitting"}>{leadSubmitStatus === "submitting" ? "Sending..." : "Yes — Start My Free Month"} <span>→</span></button><p className="lead-form-status" data-state={leadSubmitStatus} role="status" aria-live="polite">{leadSubmitMessage}</p><small>No contract. No obligation. Cancel anytime.</small></div>
             </form>
           </div>
         </div>

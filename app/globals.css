@@ -929,6 +929,29 @@
 .admission-form-card::before{content:"";position:absolute;inset:0 0 auto;height:9px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#c8ff27 0 62%,#f247a3 62%);pointer-events:none}
 .admission-form-card-heading>span{display:inline-flex;padding:6px 10px;border-radius:20px;background:#17202b;color:#c8ff27;font-size:10px;letter-spacing:.12em}
 .admission-form-card-heading h3{display:table;width:fit-content;max-width:100%;padding:5px 8px;border-radius:6px;background:#c8ff27;line-height:1.08}
+.thank-you-page{position:relative;isolation:isolate;display:grid;min-height:100svh;place-items:center;overflow:hidden;padding:32px 20px;background:radial-gradient(ellipse at 15% 15%,#243653 0,transparent 40%),radial-gradient(ellipse at 90% 85%,#1e3249 0,transparent 38%),#101827;color:#f8f6e9}
+.thank-you-page::before,.thank-you-page::after{position:absolute;z-index:-1;content:"";border:1px solid #c8ff272b;border-radius:50%;pointer-events:none}
+.thank-you-page::before{top:-190px;right:-120px;width:500px;height:500px}
+.thank-you-page::after{bottom:-230px;left:-140px;width:560px;height:560px}
+.thank-you-page-card{width:min(100%,640px);padding:clamp(32px,7vw,68px);border:2px solid #080f1c;border-radius:28px;background:#fff;color:#17202b;box-shadow:10px 11px 0 #f247a3;text-align:center;animation:thank-you-arrive .45s cubic-bezier(.2,.8,.2,1) both}
+.thank-you-page-check{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 24px;border:1px solid #b4e924;border-radius:50%;background:#eaffb1;color:#243600;box-shadow:0 0 0 9px #f5ffd9}
+.thank-you-page-check svg{width:40px;height:40px}
+.thank-you-page-eyebrow{display:block;margin:0 0 12px;color:#607b13;font-size:10px;font-weight:900;letter-spacing:.17em}
+.thank-you-page-card h1{margin:0;color:#17202b;font-size:clamp(48px,9vw,76px);font-weight:900;letter-spacing:-.075em;line-height:.98}
+.thank-you-page-copy{max-width:440px;margin:18px auto 28px;color:#64717a;font-size:16px;line-height:1.65}
+.thank-you-page-next{display:grid;gap:8px;padding:17px 20px;border:1px solid #dce8b8;border-radius:14px;background:#f7fbe9;text-align:left}
+.thank-you-page-next span{color:#607b13;font-size:9px;font-weight:900;letter-spacing:.14em}
+.thank-you-page-next strong{color:#26321a;font-size:14px;line-height:1.5}
+.thank-you-page-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.thank-you-page-home,.thank-you-page-chat{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:2px solid #17202b;border-radius:12px;font-size:13px;font-weight:850;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.thank-you-page-home{background:#c8ff27;color:#101827;box-shadow:0 4px 0 #799d14}
+.thank-you-page-chat{background:#fff;color:#17202b}
+.thank-you-page-home:hover,.thank-you-page-chat:hover{transform:translateY(-2px)}
+.thank-you-page-brand{position:absolute;bottom:18px;margin:0;color:#aeb8c8;font-size:11px;font-weight:800;letter-spacing:.08em}
+.thank-you-page-brand span{color:#c8ff27}
+@keyframes thank-you-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.thank-you-page{padding:22px 16px 54px}.thank-you-page-card{padding:36px 22px;border-radius:22px;box-shadow:6px 7px 0 #f247a3}.thank-you-page-copy{font-size:14px}.thank-you-page-actions{align-items:stretch;flex-direction:column}.thank-you-page-home,.thank-you-page-chat{width:100%}}
+@media(prefers-reduced-motion:reduce){.thank-you-page-card{animation:none}.thank-you-page-home,.thank-you-page-chat{transition:none}}
 .portfolio-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .portfolio-hero>.audience-marquee{flex:0 0 auto}
 .urgency-feature-copy{width:100%;max-width:min(100%,840px)}
@@ -1189,7 +1212,8 @@
 .admission-form-inner .final-cta-form .floating-field select{padding-right:34px}
 .admission-form-inner .final-cta-form .floating-field:has(>select)>span{top:8px;transform:translateY(0) scale(.78)}
 .admission-form-inner .final-cta-form .floating-field:focus-within input,.admission-form-inner .final-cta-form .floating-field:focus-within select{border-color:#2860ed;background:#fff;box-shadow:0 0 0 3px #2860ed24;outline:none}
-.admission-form-inner .final-cta-form .floating-field:focus-within>span,.admission-form-inner .final-cta-form .floating-field:has(>input:not(:placeholder-shown))>span,.admission-form-inner .final-cta-form .floating-field:has(>select:valid)>span{top:8px;color:#2860ed;transform:translateY(0) scale(.78)}
+.admission-form-inner .final-cta-form .floating-field:focus-within>span,.admission-form-inner .final-cta-form .floating-field:has(>input:not(:placeholder-shown))>span,.admission-form-inner .final-cta-form .floating-field:has(>input[name="Phone / WhatsApp"])>span,.admission-form-inner .final-cta-form .floating-field:has(>select:valid)>span{top:8px;color:#2860ed;transform:translateY(0) scale(.78)}
+.admission-form-inner .final-cta-form .institute-type-field,.admission-form-inner .final-cta-form .form-budget{grid-column:1/-1;max-width:none}
 @media(prefers-reduced-motion:reduce){.admission-form-inner .final-cta-form .floating-field>span,.admission-form-inner .final-cta-form .floating-field input,.admission-form-inner .final-cta-form .floating-field select{transition:none}}
 
 .admission-offer-shell{position:relative;isolation:isolate;width:100%;margin:0 0 16px;border-radius:18px;filter:drop-shadow(0 8px 16px #17220a30)}
@@ -1284,6 +1308,9 @@
 
 .work-reel{padding-left:0;padding-right:0}
 .work-sticky{max-width:none}
+.lead-form-status{min-height:1.3em;margin:2px 0 0;color:#304f48;font-size:12px;font-weight:700;text-align:center}
+.lead-form-status[data-state="error"]{color:#b42318}
+.final-cta-submit button:disabled{cursor:wait;opacity:.72;transform:none;box-shadow:0 3px 0 #799d14}
 
 .admission-offer{grid-template-columns:max-content 20px minmax(0,1fr);font-size:15px;line-height:1.35;gap:6px 10px;padding:14px 17px}
 .admission-offer>span:nth-of-type(2){min-width:0;font-size:15px;line-height:1.4}
